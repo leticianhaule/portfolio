@@ -239,20 +239,16 @@ Warren (aluminium):      189.5mm² x 54300mm x 2 = 0.0206m³ x 2710kg/m³ = 55.8
     <h3>Buckling considerations</h3>
     <p>Some of the members carrying the largest loads are in compression, so I decided to also design against buckling.
       For a pinned member and accounting for a factor of safety of 2:</p>
-    <figure class="wide">
-      <a href="../../assets/images/buckling-formula.jpg"><img src="../../assets/images/buckling-formula.jpg"
-          alt="Buckling formula for a pinned member with a factor of safety of 2" loading="lazy"></a>
-      <figcaption>Figure 8. Buckling formula for a pinned member with a factor of safety of 2.</figcaption>
-    </figure>
-    <p>The diagonals are the longest members (3.2m) and carry up to 8kN in compression, which gives
-      <code>s = 0.0411m</code> or 41.1mm. I then made every member this size for ease of manufacturability while
-      accounting for buckling.
-    </p>
-    <figure class="wide">
-      <a href="../../assets/images/buckling-sizing.jpg"><img src="../../assets/images/buckling-sizing.jpg"
-          alt="Buckling sizing calculation" loading="lazy"></a>
-      <figcaption>Figure 9. Buckling sizing calculation.</figcaption>
-    </figure>
+ <figure class="wide">
+  <a href="../../assets/images/buckling-sizing.jpg">
+    <img src="../../assets/images/buckling-sizing.jpg"
+         alt="Buckling formula and member sizing calculation"
+         loading="lazy">
+  </a>
+  <figcaption>Figure 8. Buckling formula and member sizing calculation for a factor of safety of 2.</figcaption>
+</figure>
+
+<p>The diagonals are the longest members (3.2 m) and carry up to 8 kN in compression, giving a required side length of 41.1 mm. I selected this size for all members to simplify manufacturing while accounting for buckling.</p>
 
     <!-- 5. Mass and self-weight -->
     <h2 id="mass">Mass Calculations and Self-Weight</h2>
