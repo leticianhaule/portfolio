@@ -367,3 +367,9 @@ th { font-weight: 600; white-space: nowrap; border-bottom-color: var(--ink); }
   width: 100%;
   height: auto;
 }
+.article figure {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  transform: none !important;
+}
