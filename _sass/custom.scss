@@ -44,23 +44,23 @@ $font-body: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-s
 $font-head: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 $font-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
 
-// Type scale, built around the 14px body text. Use these instead of writing
+// Type scale, built around the 16px body text. Use these instead of writing
 // sizes out, so everything stays in proportion.
-$fs-xs:   .6875rem;  // 11px  labels, dates, tool names
-$fs-sm:   .8125rem;  // 13px  footer, card descriptions
-$fs-base: .875rem;   // 14px  body text, tables, nav
-$fs-md:   1rem;      // 16px  card titles, site name
-$fs-lg:   1.125rem;  // 18px  h3, one-line introduction
-$fs-xl:   1.5rem;    // 24px  h2
-$fs-2xl:  2.25rem;   // 36px  page titles (h1)
+$fs-xs:   .75rem;    // 12px  labels, dates, tool names
+$fs-sm:   .875rem;   // 14px  nav, tables, footer, card descriptions, links
+$fs-base: 1rem;      // 16px  body text
+$fs-md:   1.125rem;  // 18px  card titles, site name
+$fs-lg:   1.25rem;   // 20px  h3, one-line introduction
+$fs-xl:   1.625rem;  // 26px  h2
+$fs-2xl:  2.5rem;    // 40px  page titles (h1)
 
 // The width of the reading column. Widen it here if you want longer lines.
-$measure: 40rem;
+$measure: 52rem;
 // The width of the picture galleries, which are allowed to be wider.
-$wide: 1080px;
+$wide: 1280px;
 // The CV is scanned rather than read straight through, so it sits between the
 // two: wider than the reading column, narrower than a gallery.
-$measure-cv: 48rem;
+$measure-cv: 56rem;
 
 // ---------------------------------------------------------------------------
 //  Page basics
@@ -137,7 +137,7 @@ main hr {
 main table {
   width: 100%;
   border-collapse: collapse;
-  font-size: $fs-base;
+  font-size: $fs-sm;
   margin-bottom: $s-4;
 }
 
@@ -183,7 +183,7 @@ header {
   --bs-navbar-toggler-border-color: #{$line};
   --bs-navbar-toggler-focus-width: .15rem;
   padding: $s-2 0;
-  font-size: $fs-base;
+  font-size: $fs-sm;
 }
 
 .navbar-brand {
@@ -244,7 +244,7 @@ main {
 .hero-text { max-width: 34ch; }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 7vw, 3rem);
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
   margin: 0;
 }
 
@@ -372,7 +372,7 @@ main {
 
 .more-link {
   margin-top: $s-4;
-  font-size: $fs-base;
+  font-size: $fs-sm;
 }
 
 // ---------------------------------------------------------------------------
@@ -399,7 +399,7 @@ main {
   margin-top: $s-5;
   color: $muted;
   text-decoration: none;
-  font-size: $fs-base;
+  font-size: $fs-sm;
 }
 
 .back-link:hover { color: $accent; }
