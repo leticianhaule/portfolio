@@ -46,39 +46,12 @@
         drawings and sketches are my own.</figcaption>
     </figure>
 
-    <table style="font-size: 0.9rem;">
-      <tr>
-        <td>Truss</td>
-        <td>Pratt, 21 members, 12 pin joints</td>
-      </tr>
-      <tr>
-        <td>Material</td>
-        <td>Aluminium</td>
-      </tr>
-      <tr>
-        <td>Members</td>
-        <td>43 × 43 mm solid square</td>
-      </tr>
-      <tr>
-        <td>Span and height</td>
-        <td>12 m × 2.5 m</td>
-      </tr>
-      <tr>
-        <td>Design load</td>
-        <td>30 kN, FOS of 2</td>
-      </tr>
-      <tr>
-        <td>Total mass</td>
-        <td>518 kg</td>
-      </tr>
-    </table>
-
     <!-- 1. Sketches and preliminary analysis -->
     <h2 id="sketches">Initial Sketches and Preliminary Analysis</h2>
-    <p>I compared three common truss layouts, each with six 2m panels: a Pratt, a Howe and a Warren.</p>
+    <p>I compared three common truss layouts, each with 6, 2m panels: a Pratt, a Howe and a Warren.</p>
 
     <figure class="wide">
-      <a href="../../assets/images/three-trusses.png"><img src="../../assets/images/three-trusses.png"
+      <a href="../../assets/images/three-trusses.jpg"><img src="../../assets/images/three-trusses.jpg"
           alt="Sketches of the Pratt, Howe, and Warren truss drafts" loading="lazy"></a>
       <figcaption>Figure 1. Sketches of the Pratt, Howe, and Warren truss drafts.</figcaption>
     </figure>
@@ -172,7 +145,7 @@ Warren:      11 horizontal x 2m + 12 diagonal x 2.69m                   = 54.3m<
 
     <h3>Stress analysis for material selection</h3>
     <figure class="wide">
-      <a href="../../assets/images/material-properties.png"><img src="../../assets/images/material-properties.png"
+      <a href="../../assets/images/material-properties.jpg"><img src="../../assets/images/material-properties.jpg"
           alt="Table of typical material properties for structural steel and aluminium" loading="lazy"></a>
       <figcaption>Figure 5. Typical properties of structural steel and aluminium, from the ENGRD 2020 Prelim 2 table.
       </figcaption>
@@ -182,7 +155,7 @@ Warren:      11 horizontal x 2m + 12 diagonal x 2.69m                   = 54.3m<
       with <code>A = F / allowable stress</code>.</p>
 
     <figure class="wide">
-      <a href="../../assets/images/stress-analysis.png"><img src="../../assets/images/stress-analysis.png"
+      <a href="../../assets/images/stress-analysis.jpg"><img src="../../assets/images/stress-analysis.jpg"
           alt="Stress analysis giving the minimum cross-sectional area for each truss in steel and aluminium"
           loading="lazy"></a>
       <figcaption>Figure 6. Minimum cross-sectional area for each truss in steel and aluminium.</figcaption>
@@ -255,7 +228,7 @@ Warren (aluminium):      189.5mm² x 54300mm x 2 = 0.0206m³ x 2710kg/m³ = 55.8
     <h3>Vertical deflection</h3>
     <p>I compared the Pratt and Howe using the unit-load method.</p>
     <figure class="wide">
-      <a href="../../assets/images/deflection-tables.png"><img src="../../assets/images/deflection-tables.png"
+      <a href="../../assets/images/deflection-tables.jpg"><img src="../../assets/images/deflection-tables.jpg"
           alt="Unit-load method tables for the Pratt and Howe trusses" loading="lazy"></a>
       <figcaption>Figure 7. Unit-load method tables for the Pratt and Howe trusses.</figcaption>
     </figure>
@@ -267,7 +240,7 @@ Warren (aluminium):      189.5mm² x 54300mm x 2 = 0.0206m³ x 2710kg/m³ = 55.8
     <p>Some of the members carrying the largest loads are in compression, so I decided to also design against buckling.
       For a pinned member and accounting for a factor of safety of 2:</p>
     <figure class="wide">
-      <a href="../../assets/images/buckling-formula.png"><img src="../../assets/images/buckling-formula.png"
+      <a href="../../assets/images/buckling-formula.jpg"><img src="../../assets/images/buckling-formula.jpg"
           alt="Buckling formula for a pinned member with a factor of safety of 2" loading="lazy"></a>
       <figcaption>Figure 8. Buckling formula for a pinned member with a factor of safety of 2.</figcaption>
     </figure>
@@ -298,7 +271,7 @@ Vertical members (2.5m):    0.0449kN/m x 2.5m / 2 ends = 0.0561kN at each end</p
     <h3>Stress verification with self-weight</h3>
     <p>I redid the member-force analysis for the Pratt truss with the self-weight loads added.</p>
     <figure class="wide">
-      <a href="../../assets/images/verification.png"><img src="../../assets/images/verification.png"
+      <a href="../../assets/images/verification.jpg"><img src="../../assets/images/verification.jpg"
           alt="Member-force analysis of the Pratt truss with self-weight" loading="lazy"></a>
       <figcaption>Figure 10. Member-force analysis of the Pratt truss with self-weight.</figcaption>
     </figure>
@@ -316,7 +289,7 @@ Cs = 10530N / 1689mm² = 6.23MPa</pre>
       a factor of safety of 2, it must carry a critical load of at least 19.08kN. With the 41.1mm section, the critical
       load of AB is only about 16kN, so this design does not meet the factor of safety for buckling.</p>
     <figure class="wide">
-      <a href="../../assets/images/buckling-check.png"><img src="../../assets/images/buckling-check.png"
+      <a href="../../assets/images/buckling-check.jpg"><img src="../../assets/images/buckling-check.jpg"
           alt="Buckling check and new mass calculation" loading="lazy"></a>
       <figcaption>Figure 11. Buckling check and new mass calculation.</figcaption>
     </figure>
@@ -348,7 +321,7 @@ m = 2710kg/m³ x 0.1912m³ = 518kg for the bridge</pre>
     <!-- 7. Final design -->
     <h2 id="final">Final Design and Engineering Recommendations</h2>
     <figure class="wide">
-      <a href="../../assets/images/final-truss-design.png"><img src="../../assets/images/final-truss-design.png"
+      <a href="../../assets/images/final-truss-design.jpg"><img src="../../assets/images/final-truss-design.jpg"
           alt="Final Pratt truss design" loading="lazy"></a>
       <figcaption>Figure 12. Final Pratt truss design.</figcaption>
     </figure>
