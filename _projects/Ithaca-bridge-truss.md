@@ -42,10 +42,8 @@ I compared three common truss layouts, each with six 2m panels: a Pratt, a Howe 
 
 Total length calculations:
 
-```
 Pratt / Howe: 10 horizontal x 2m + 5 vertical x 2.5m + 6 diagonal x 3.2m = 51.7m
 Warren:       11 horizontal x 2m + 12 diagonal x 2.69m                   = 54.3m
-```
 
 The Pratt and Howe are shorter, so they take less material. The Warren is longer, so it takes more material. From the lengths alone, I expected the Warren to be the worst choice. This was only a preliminary judgment, so I still carried out the full analysis on all three trusses to confirm it. As the cost and mass comparison below shows, the Warren was heavier and more expensive in both materials, so I continued with the Pratt and Howe and compared them on member forces, material, and deflection.
 
