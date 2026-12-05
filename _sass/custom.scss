@@ -34,15 +34,25 @@ $menu-icon: '%231a1a19';
 // is what keeps the gaps looking deliberate rather than picked one at a time.
 $s-1: .5rem;  $s-2: .75rem;  $s-3: 1rem;  $s-4: 1.5rem;  $s-5: 2.5rem;  $s-6: 4rem;
 
-// The two typefaces come from Google Fonts, loaded in _layouts/default.html. If
-// one of them does not arrive, the browser uses the next name in the list, so
-// the page keeps its shape either way.
+// The typefaces are IBM Plex Sans and IBM Plex Mono, loaded from Google Fonts in
+// _layouts/default.html. If one of them does not arrive, the browser uses the
+// next name in the list, so the page keeps its shape either way.
 //
 // $font-head is only for the big things: your name, and the title of a page or
 // a project. Everything else, smaller headings included, is $font-body.
-$font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$font-head: 'Merriweather', Georgia, 'Times New Roman', serif;
-$font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$font-body: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+$font-head: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+$font-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+
+// Type scale, built around the 14px body text. Use these instead of writing
+// sizes out, so everything stays in proportion.
+$fs-xs:   .6875rem;  // 11px  labels, dates, tool names
+$fs-sm:   .8125rem;  // 13px  footer, card descriptions
+$fs-base: .875rem;   // 14px  body text, tables, nav
+$fs-md:   1rem;      // 16px  card titles, site name
+$fs-lg:   1.125rem;  // 18px  h3, one-line introduction
+$fs-xl:   1.5rem;    // 24px  h2
+$fs-2xl:  2.25rem;   // 36px  page titles (h1)
 
 // The width of the reading column. Widen it here if you want longer lines.
 $measure: 40rem;
@@ -58,7 +68,7 @@ $measure-cv: 48rem;
 
 body {
   font-family: $font-body;
-  font-size: 1.0625rem;
+  font-size: $fs-base;
   line-height: 1.65;
   background-color: $bg;
   color: $ink;
@@ -76,22 +86,22 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
-// The title of a page is the one place the serif is used. Two things keep it
-// from looking heavy: it is set at 500 rather than bold — raise it to 700 here
-// if you want your name to shout — and `font-optical-sizing` lets the typeface
-// switch to the finer shapes it keeps for large sizes.
+// The title of a page uses $font-head. It is set at 500 rather than bold —
+// raise it to 700 here if you want your name to shout — and
+// `font-optical-sizing` lets the typeface switch to the finer shapes it keeps
+// for large sizes.
 h1 {
   font-family: $font-head;
   font-weight: 500;
   font-optical-sizing: auto;
-  font-size: 2.375rem;
+  font-size: $fs-2xl;
   line-height: 1.15;
   letter-spacing: -.02em;
   margin: 0 0 $s-4;
 }
 
-h2 { font-size: 1.375rem;  margin: $s-5 0 $s-2; }
-h3 { font-size: 1.125rem;  margin: $s-4 0 $s-1; }
+h2 { font-size: $fs-xl;  margin: $s-5 0 $s-2; }
+h3 { font-size: $fs-lg;  margin: $s-4 0 $s-1; }
 
 p { margin: 0 0 $s-3; }
 
@@ -99,7 +109,7 @@ main a { color: $accent; }
 
 // A one-line introduction, larger and quieter than body text.
 .lede {
-  font-size: 1.1875rem;
+  font-size: $fs-lg;
   color: $muted;
   line-height: 1.5;
 }
@@ -108,7 +118,7 @@ main a { color: $accent; }
 // the one place this design borrows from an engineering drawing.
 .card-meta {
   font-family: $font-mono;
-  font-size: .6875rem;
+  font-size: $fs-xs;
   letter-spacing: .04em;
   text-transform: uppercase;
   color: $muted;
@@ -127,7 +137,7 @@ main hr {
 main table {
   width: 100%;
   border-collapse: collapse;
-  font-size: .9375rem;
+  font-size: $fs-base;
   margin-bottom: $s-4;
 }
 
@@ -173,13 +183,13 @@ header {
   --bs-navbar-toggler-border-color: #{$line};
   --bs-navbar-toggler-focus-width: .15rem;
   padding: $s-2 0;
-  font-size: .9375rem;
+  font-size: $fs-base;
 }
 
 .navbar-brand {
   font-family: $font-head;
   font-weight: 600;
-  font-size: 1.0625rem;
+  font-size: $fs-md;
   letter-spacing: -.01em;
   color: $ink;
 
@@ -207,7 +217,7 @@ main {
 .site-footer {
   border-top: 1px solid $line;
   color: $muted;
-  font-size: .875rem;
+  font-size: $fs-sm;
   padding: $s-4 0;
 }
 
@@ -234,7 +244,7 @@ main {
 .hero-text { max-width: 34ch; }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  font-size: clamp(2.25rem, 7vw, 3rem);
   margin: 0;
 }
 
@@ -301,13 +311,13 @@ main {
 }
 
 .project-card .card-title {
-  font-size: 1rem;
+  font-size: $fs-md;
   letter-spacing: -.01em;
   margin: $s-2 0 0;
 }
 
 .project-card .card-desc {
-  font-size: .875rem;
+  font-size: $fs-sm;
   color: $muted;
   margin: 2px 0 0;
   line-height: 1.45;
@@ -349,7 +359,7 @@ main {
 // competing with the name at the top of the page.
 .home-work h2,
 .home-about h2 {
-  font-size: .75rem;
+  font-size: $fs-xs;
   font-weight: 600;
   letter-spacing: .13em;
   text-transform: uppercase;
@@ -362,7 +372,7 @@ main {
 
 .more-link {
   margin-top: $s-4;
-  font-size: .9375rem;
+  font-size: $fs-base;
 }
 
 // ---------------------------------------------------------------------------
@@ -389,7 +399,7 @@ main {
   margin-top: $s-5;
   color: $muted;
   text-decoration: none;
-  font-size: .9375rem;
+  font-size: $fs-base;
 }
 
 .back-link:hover { color: $accent; }
