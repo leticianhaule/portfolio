@@ -58,7 +58,7 @@ All three trusses have similar peak forces, but located in different places.
 
 ### Stress analysis for material selection
 
-![Property table]({{ '/assets/images/property-tables.jpg' | relative_url }})
+![Property table]({{'/assets/images/property-table.jpg' | relative_url }})
 Source: ENGRD2020 Prelim 2
 
 I added a factor of safety of 2 to account for design assumptions, so the allowable stress is the yield strength divided by 2. The minimum area of each member type is A=F/allowable stress, with my analysis done using the largest tension and compression forces for each truss.
