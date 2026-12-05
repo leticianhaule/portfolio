@@ -182,7 +182,7 @@ h4 { font-size: 1rem;     font-weight: 600; }
    --------------------------------------------------------------------------- */
 
 .page-head { padding-block: var(--s5) var(--s4); }
-.page-head .lede { margin: var(--s2) 0 0; color: var(--muted); font-size: 1.125rem; }
+.page-head .lede { margin: var(--s2) 0 0; color: var(--muted); font-size: 1.05rem; }
 
 .work { padding-block: var(--s5) var(--s6); border-top: 1px solid var(--rule); }
 .page-head + .work { border-top: 0; padding-top: var(--s2); }
