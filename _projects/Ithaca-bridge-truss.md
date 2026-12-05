@@ -11,26 +11,9 @@ image: /assets/images/bridge-cover.jpg
 imagealt: Truss pedestrian bridge with walkway, as seen from one end
 ---
 
-## Executive Summary and Design Objectives
-
-The Ithaca community wants to build a lightweight pedestrian bridge across a narrow gorge. My task was to propose a truss, select its material and cross section, verify the factor of safety, and minimize total weight.
-
-**Design requirements**
-
-| Parameter | Specification |
-|---|---|
-| Span | 12m |
-| Truss height | 2 to 3m |
-| Bridge width | 2m |
-| Maximum vertical load | 30kN (uniformly distributed, shared equally by two trusses) |
-| Minimum factor of safety | 2 |
-| Maximum vertical deflection | 25mm |
-| Supports | Pin and roller |
-| Configuration | Planar, pin-jointed, symmetric about the centerline |
-
 ## Initial Sketches and Preliminary Analysis
 
-I compared three common truss layouts, each with six 2m panels: a Pratt, a Howe and a Warren.
+I compared three common truss layouts, each with 6, 2m panels: a Pratt, a Howe and a Warren.
 
 ![Sketches of the Pratt, Howe, and Warren truss drafts]({{ '/assets/images/three-trusses.jpg' | relative_url }})
 
@@ -40,69 +23,47 @@ I compared three common truss layouts, each with six 2m panels: a Pratt, a Howe 
 | Howe | 12 | 21 | 51.7m |
 | Warren | 13 | 23 | 54.3m |
 
-Total length calculations:
+Pratt/Howe: 10 horizontal x 2m + 5 vertical x 2.5m + 6 diagonal x 3.2m = 51.7m
+Warren: 11 horizontal x 2m + 12 diagonal x 2.69m                   = 54.3m
 
-Pratt / Howe: 10 horizontal x 2m + 5 vertical x 2.5m + 6 diagonal x 3.2m = 51.7m
-Warren:       11 horizontal x 2m + 12 diagonal x 2.69m                   = 54.3m
-
-The Pratt and Howe are shorter, so they take less material. The Warren is longer, so it takes more material. From the lengths alone, I expected the Warren to be the worst choice. This was only a preliminary judgment, so I still carried out the full analysis on all three trusses to confirm it. As the cost and mass comparison below shows, the Warren was heavier and more expensive in both materials, so I continued with the Pratt and Howe and compared them on member forces, material, and deflection.
-
-## Dimensioned Engineering Drawing
-
-![Dimensioned drawing of the Pratt truss]({{ '/assets/images/final-truss-design.jpg' | relative_url }})
-
-- Span: 12m, divided into six 2m panels
-- Height: 2.5m (within the 2 to 3m requirement)
-- Diagonal length of the Pratt and Howe: sqrt(2² + 2.5²) = 3.2m
-- Two identical trusses, 2m apart, symmetric about the bridge centerline
-- Pin support at the left end, roller support at the right end
+The Pratt and Howe are shorter, so they require less material. The Warren is longer, so it takes more material. From the lengths alone, I expected the Warren to be the worst choice. This was only a preliminary judgment, so I still carried out the full analysis on all three trusses to confirm it. As the cost and mass comparison below shows, the Warren was heavier and more expensive in both materials, so I continued with the Pratt and Howe and compared them on member forces, material, and deflection.
 
 ## Free-Body Diagrams and Member-Force Analysis
 
-**Loading.** The 30kN load is split equally between the two trusses, so each carries 15kN, or 15kN / 12m = 1.25kN/m along the span. Assumption: the load is carried by the bottom deck, so it acts at the bottom joints as 2.5kN at each interior joint and 1.25kN at each end joint.
-
-I used the method of joints, working from the left support and using symmetry for the right half. I did this for all three potential trusses. The free-body diagram, reactions and member forces for each are shown in the images.
+The 30kN load is split equally between the two trusses, so each carries 15kN. I assumed the load to be carried by the bottom deck, so it acts at the bottom joints as 2.5kN at each interior joint and 1.25kN at each end joint. I used the method of joints, working from the left support and using symmetry for the right half. I did this for all three potential trusses. The free-body diagram, reactions and member forces for each are shown in the images. The loading is the same for all trusses, so so Ax=0 and Ay=Ly=7.5kN for all.
 
 ### Pratt truss
 
 ![Pratt truss free-body diagram, support reactions and method of joints]({{ '/assets/images/pratt-fbd.jpg' | relative_url }})
 
-The diagonals are 3.2m long, so their vertical and horizontal components are 2.5/3.2 and 2/3.2 of the member force. The largest tension is 8kN (on members EG and GI) and the largest compression is 9kN (on members DF and FH). Member FG carries no force, so the Pratt needs material for a member that carries nothing.
+The diagonals are 3.2m long, so their vertical and horizontal components are 2.5/3.2 and 2/3.2 of the member force. The largest tension is 8kN (on members EG and GI) and the largest compression is 9kN (on members DF and FH). Member FG carries no force, so the Pratt needs material for a member that carries nothing, but can help with stability.
 
 ### Howe truss
 
 ![Howe truss free-body diagram, support reactions and method of joints]({{ '/assets/images/howe-fbd.jpg' | relative_url }})
 
-The loading is the same, so Ax=0 and Ay=Ly=7.5kN. The diagonals are 3.2m long, the same as in the Pratt. The largest tension is 9kN (on members EG and GI) and the largest compression is 8kN (on members AB, DF and FH). The Howe has the smallest maximum compression, which is an advantage for buckling.
+The diagonals are 3.2m long, the same as in the Pratt. The largest tension is 9kN (on members EG and GI) and the largest compression is 8kN (on members AB, DF and FH). The Howe has the smallest Cmax, which is advantageous for buckling.
 
 ### Warren truss
 
 ![Warren truss free-body diagram, support reactions and method of joints]({{ '/assets/images/warren-fbd.jpg' | relative_url }})
 
-The loading is the same as for the other two, with the roller support at the right-hand end joint M, so Ax = 0 and Ay = My = 7.5kN. The Warren diagonals are 2.69m long (1m horizontal and 2.5m vertical), so their vertical and horizontal components are 2.5/2.69 and 1/2.69 of the member force. The largest tension is 8.5kN (on members EG anf GI) and the largest compression is 9kN (on member FH), which both occur near the middle of the truss.
+The diagonals are 2.69m long (1m horizontal and 2.5m vertical), so their vertical and horizontal components are 2.5/2.69 and 1/2.69 of the member force. The largest tension is 8.5kN (on members EG anf GI) and the largest compression is 9kN (on member FH), which both occur near the middle of the truss.
 
 ### Comparison of the three trusses
 
-**Structural analysis notes** (loads only, no self-weight yet)
-
-| Truss | Largest tension | Largest compression | Notes |
-|---|---|---|---|
-| Pratt | 8kN (EG, GI) | 9kN (DF, FH) | Smallest maximum tension, but has a zero-force member, so it needs more material that carries zero force |
-| Howe | 9kN (EG, GI) | 8kN (AB, DF, FH) | Smallest maximum compression |
-| Warren | 8.5kN (EG, GI) | 9kN (FH) | Largest tension and compression are both near the middle |
-
-All three have similar peak forces, but in different places.
+All three trusses have similar peak forces, but located in different places.
 
 ## Material and Cross-Section Selection
 
 ### Stress analysis for material selection
 
-Material properties are from the ENGRD 2020 Prelim 2 table of typical properties:
-({{ '/assets/images/property-tables.jpeg' | relative_url }})
+![Property table]({{ '/assets/images/property-tables.jpg' | relative_url }})
+Source: ENGRD2020 Prelim 2
 
 I added a factor of safety of 2 to account for design assumptions, so the allowable stress is the yield strength divided by 2. The minimum area of each member type is A=F/allowable stress, with my analysis done using the largest tension and compression forces for each truss.
 
-({{ '/assets/images/stress-analysis.jpeg' | relative_url }})
+![Stress analysis]({{ '/assets/images/stress-analysis.jpg' | relative_url }})
 
 Steel needs a smaller cross-sectional area than aluminium because it is stronger, but it is much denser, so a steel bridge would be a lot heavier. So I did a cost versus weight comparison to help me pick between the two.
 
