@@ -1,0 +1,358 @@
+/* ---------------------------------------------------------------------------
+   Portfolio stylesheet
+
+   Paper-grey page, white "sheets" for the drawings, black ink, and one accent
+   (Cornell red) used only for links and the current page.
+   Headings are Source Serif 4. Body text is IBM Plex Sans. Equations are IBM
+   Plex Mono. If a font does not load, the next one in the list is used.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --paper:  #f4f5f6;   /* the page */
+  --sheet:  #ffffff;   /* drawings and notes sit on white, like paper sheets */
+  --ink:    #15181c;   /* text and headings */
+  --muted:  #5a626b;   /* captions, tags, secondary text */
+  --rule:   #dcdfe3;   /* hairlines */
+  --wash:   #eceef0;   /* behind equations */
+  --accent: #b31b1b;   /* links, the current page, the bar beside equations */
+
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:  "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono:  "IBM Plex Mono", Menlo, Consolas, monospace;
+
+  /* spacing */
+  --s1: .5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2.5rem;
+  --s5: 4rem;
+  --s6: 6rem;
+
+  /* widths */
+  --page: 72rem;   /* header, footer, home page */
+  --text: 44rem;   /* the reading column */
+  --wide: 60rem;   /* drawings and notes */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;      /* 16px */
+  line-height: 1.7;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible,
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: .5rem 1rem;
+  z-index: 10;
+}
+.skip:focus { left: 0; }
+
+.wrap { width: min(var(--page), 100% - 2.5rem); margin-inline: auto; }
+
+/* ---------------------------------------------------------------------------
+   Headings
+   --------------------------------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 { font-size: clamp(2rem, 4.5vw, 2.75rem); font-weight: 500; line-height: 1.12; letter-spacing: -.02em; }
+h2 { font-size: 1.75rem;  font-weight: 600; }
+h3 { font-size: 1.25rem;  font-weight: 600; }
+h4 { font-size: 1rem;     font-weight: 600; }
+
+/* ---------------------------------------------------------------------------
+   Header and footer
+   --------------------------------------------------------------------------- */
+
+.site-header { border-bottom: 1px solid var(--rule); }
+
+.site-header .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s3);
+  padding-block: 1.25rem;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav { display: flex; gap: 1.75rem; }
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: .15rem;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--s3);
+  color: var(--muted);
+  font-size: .875rem;
+}
+.site-footer .wrap { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--accent); }
+
+/* ---------------------------------------------------------------------------
+   Home page
+   --------------------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: var(--s5);
+  align-items: start;
+  padding-block: var(--s6) var(--s5);
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 7.5vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+}
+
+.hero .summary {
+  font-size: 1.25rem;
+  line-height: 1.55;
+  max-width: 32rem;
+  margin: var(--s3) 0 var(--s4);
+}
+
+.hero-links { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
+
+.button {
+  display: inline-block;
+  padding: .65rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+
+.portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--wash);
+}
+
+/* ---------------------------------------------------------------------------
+   Project list (home page and Projects page)
+   --------------------------------------------------------------------------- */
+
+.page-head { padding-block: var(--s5) var(--s4); }
+.page-head .lede { margin: var(--s2) 0 0; color: var(--muted); font-size: 1.125rem; }
+
+.work { padding-block: var(--s5) var(--s6); border-top: 1px solid var(--rule); }
+.page-head + .work { border-top: 0; padding-top: var(--s2); }
+.work > h2 { margin-bottom: var(--s4); }
+
+.work-item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s4);
+  align-items: center;
+}
+.work-item + .work-item { margin-top: var(--s5); }
+
+.work-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.work-item h3 { font-size: 1.75rem; }
+.work-item h3 a { color: var(--ink); text-decoration: none; }
+.work-item h3 a:hover { color: var(--accent); }
+.work-item p { margin: .75rem 0 0; }
+.work-item .tags { color: var(--muted); font-size: .9375rem; }
+.work-item .more { display: inline-block; margin-top: var(--s2); }
+
+/* ---------------------------------------------------------------------------
+   Project page
+   --------------------------------------------------------------------------- */
+
+/* A three-column grid: text sits in the middle column, and anything marked
+   .wide (drawings, notes, the facts) spans out to the wider width. */
+.article {
+  display: grid;
+  grid-template-columns: 1fr min(var(--text), 100% - 2.5rem) 1fr;
+  padding-bottom: var(--s6);
+}
+.article > * { grid-column: 2; }
+.article > .wide {
+  grid-column: 1 / -1;
+  width: min(var(--wide), 100% - 2.5rem);
+  justify-self: center;
+}
+
+.article-head { padding-top: var(--s4); }
+.back { color: var(--muted); font-size: .9375rem; text-decoration: none; }
+.back:hover { color: var(--accent); }
+.article-head .meta { color: var(--muted); font-size: .9375rem; margin: var(--s3) 0 var(--s1); }
+.article-head .lede { font-size: 1.1875rem; line-height: 1.55; margin: var(--s2) 0 var(--s1); }
+.article-head .tags { color: var(--muted); font-size: .9375rem; margin: 0; }
+
+/* The cover photo is small, so it is shown at a modest size and cropped to a
+   4:3 frame rather than stretched across the page. */
+.cover { max-width: 22rem; margin: var(--s4) 0 0; }
+.cover img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Design at a glance */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--s4);
+  margin-block: var(--s4) 0;
+}
+.facts div { border-top: 1px solid var(--ink); padding: .75rem 0 1.25rem; }
+.facts dt { color: var(--muted); font-size: .875rem; }
+.facts dd { margin: .25rem 0 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.35; }
+
+/* Contents */
+.contents { margin-top: var(--s3); }
+.contents .contents-title { font-weight: 600; margin: 0 0 var(--s1); }
+.article .contents ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--s4); }
+.article .contents li { break-inside: avoid; padding: .2rem 0; margin: 0; }
+.contents a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.contents a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Body text. Each section opens with a hairline, like a section break in a
+   report. */
+.article h2 {
+  margin-top: var(--s5);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--rule);
+  margin-bottom: var(--s2);
+}
+.article h3 { margin-top: var(--s4); margin-bottom: var(--s1); }
+.article h2 + h3 { margin-top: 0; }
+.article p { margin: 0 0 var(--s2); }
+.article ul, .article ol { margin: 0 0 var(--s2); padding-left: 1.25rem; }
+.article li { margin-bottom: .5rem; }
+
+/* Drawings and notes sit on a white sheet with room above and below. */
+figure { margin: var(--s4) 0; }
+
+figure a {
+  display: block;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+figure > img { display: block; width: 100%; border-radius: 2px; }
+figure a img { display: block; width: 100%; }
+
+figcaption { margin-top: .6rem; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+
+/* Equations stay on one line. A line that is too long for the screen scrolls
+   sideways instead of wrapping. */
+pre.eq {
+  margin: var(--s3) 0;
+  padding: var(--s2) 1.25rem;
+  background: var(--wash);
+  border-left: 3px solid var(--accent);
+  font-family: var(--mono);
+  font-size: .84rem;
+  line-height: 1.75;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* An equation inside a sentence is kept in one piece as well. */
+code {
+  font-family: var(--mono);
+  font-size: .9em;
+  background: var(--wash);
+  padding: .1em .35em;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: var(--s3) 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: .6rem 1rem .6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+th { font-weight: 600; white-space: nowrap; border-bottom-color: var(--ink); }
+
+/* The four design iterations are a real sequence, so they are numbered. */
+.iterations { padding-left: 1.5rem; }
+.iterations li { padding-left: .25rem; margin-bottom: var(--s2); }
+
+/* ---------------------------------------------------------------------------
+   Small screens and printing
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: var(--s4); padding-block: var(--s5) var(--s4); }
+  .portrait { max-width: 14rem; }
+  .work-item { grid-template-columns: 1fr; gap: var(--s3); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article .contents ul { columns: 1; }
+  .site-nav { gap: 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  .facts { grid-template-columns: 1fr; }
+  .site-header .wrap { flex-direction: column; gap: var(--s1); }
+}
+
+@media print {
+  .site-header, .site-footer, .contents, .skip { display: none; }
+  body { background: #fff; }
+  figure, table, pre.eq { break-inside: avoid; }
+}
