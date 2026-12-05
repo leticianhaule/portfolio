@@ -358,18 +358,12 @@ th { font-weight: 600; white-space: nowrap; border-bottom-color: var(--ink); }
 }
 .article figure {
   width: 100%;
-  max-width: 100%;
-  margin-left: 0;
-  margin-right: 0;
+  max-width: 52rem !important;
+  margin-inline: auto !important;
+  transform: none !important;
 }
 
 .article figure img {
   width: 100%;
   height: auto;
-}
-.article figure {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-inline: 0 !important;
-  transform: none !important;
 }
