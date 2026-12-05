@@ -356,3 +356,14 @@ th { font-weight: 600; white-space: nowrap; border-bottom-color: var(--ink); }
   body { background: #fff; }
   figure, table, pre.eq { break-inside: avoid; }
 }
+.article figure {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.article figure img {
+  width: 100%;
+  height: auto;
+}
