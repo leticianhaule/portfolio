@@ -15,11 +15,20 @@
     .thermo-article h2 {
       border-top: 0;
       padding-top: 0;
-      margin: 1.5rem 0 .5rem;
+      margin: 2rem 0 .75rem;
+    }
+    .thermo-article h2.part-heading {
+      border-top: 1px solid var(--rule);
+      padding-top: 1.1rem;
+      margin-top: 2.5rem;
     }
     .thermo-article h3 { margin: 1rem 0 .5rem; }
-    .thermo-article p { margin-bottom: .65rem; }
-    .thermo-article figure { margin: .65rem 0 1rem; }
+    .thermo-article p { margin-bottom: 1rem; }
+    .thermo-article figure { margin: 1rem 0 1.5rem; }
+    .thermo-article .article-head .lede { margin: 1rem 0 .5rem; }
+    .thermo-article .article-head .tags { margin: 0; }
+    .thermo-article .project-cover { margin: 2.5rem 0 1.5rem; }
+    .thermo-article .project-cover img { width: 100%; height: auto; }
     .thermo-article li { margin-bottom: .15rem; }
     .thermo-article .table-wrap { margin: .5rem 0 1rem; min-width: 0; }
     .thermo-article .table-wrap h3 { margin: 0 0 .5rem; }
@@ -31,6 +40,13 @@
     }
     .thermo-article .table-wrap th:last-child,
     .thermo-article .table-wrap td:last-child { padding-right: 0; }
+    .thermo-article .state-table th,
+    .thermo-article .state-table td {
+      white-space: normal;
+      padding-right: .45rem;
+      overflow-wrap: normal;
+    }
+    .thermo-article .state-table table { table-layout: auto; }
   </style>
 </head>
 
@@ -53,10 +69,11 @@
       <a class="back" href="../">Back to projects</a>
       <p class="meta">MAE 2210, Fall 2026</p>
       <h1>Automotive Refrigerant Conversion</h1>
+      <p class="lede">Analysis of the changes required to convert an automotive refrigeration system from R-134a to R-1234yf while maintaining the same cooling capacity.</p>
       <p class="tags">Thermodynamics, Vapor-compression Refrigeration, Refrigerant Properties</p>
     </header>
 
-    <figure>
+    <figure class="project-cover">
       <a href="../../assets/images/refrigeration-cycle.jpg"><img src="../../assets/images/refrigeration-cycle.jpg" alt="Vapor-compression refrigeration cycle" loading="lazy"></a>
     </figure>
 
@@ -85,7 +102,7 @@
       <li>Negligible changes in kinetic and potential energy.</li>
     </ul>
 
-    <h2>Part A</h2>
+    <h2 class="part-heading">Part A</h2>
 
     <p>
       I used the R-1234yf saturation tables to determine the
@@ -99,7 +116,7 @@
       <a href="../../assets/images/thermo-part-a.jpg"><img src="../../assets/images/thermo-part-a.jpg" alt="Pressure calculations" loading="lazy"></a>
     </figure>
 
-    <h2>Part B</h2>
+    <h2 class="part-heading">Part B</h2>
 
     <p>
       I determined the thermodynamic properties at each state
@@ -128,7 +145,7 @@
       <a href="../../assets/images/thermo-part-b2.jpg"><img src="../../assets/images/thermo-part-b2.jpg" alt="Compressor outlet calculations" loading="lazy"></a>
     </figure>
 
-    <div class="table-wrap wide">
+    <div class="table-wrap state-table">
       <h3>R-1234yf State Properties</h3>
       <table>
         <thead>
@@ -198,7 +215,7 @@
       </table>
     </div>
 
-    <h2>Part C</h2>
+    <h2 class="part-heading">Part C</h2>
 
     <p>
       Using the properties I obtained in Part B, I applied
@@ -219,7 +236,7 @@
       <a href="../../assets/images/thermo-part-c.jpg"><img src="../../assets/images/thermo-part-c.jpg" alt="Cycle performance calculations" loading="lazy"></a>
     </figure>
 
-    <h2>Part D</h2>
+    <h2 class="part-heading">Part D</h2>
 
     <p>
       I compared my results with the given R-134a system
