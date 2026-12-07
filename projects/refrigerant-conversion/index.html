@@ -10,6 +10,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/style.css">
+  <style>
+    .thermo-article { padding-bottom: 2rem; }
+    .thermo-article h2 {
+      border-top: 0;
+      padding-top: 0;
+      margin: 1.5rem 0 .5rem;
+    }
+    .thermo-article h3 { margin: 1rem 0 .5rem; }
+    .thermo-article p { margin-bottom: .65rem; }
+    .thermo-article figure { margin: .65rem 0 1rem; }
+    .thermo-article li { margin-bottom: .15rem; }
+    .thermo-article .table-wrap { margin: .5rem 0 1rem; min-width: 0; }
+    .thermo-article .table-wrap h3 { margin: 0 0 .5rem; }
+    .thermo-article .table-wrap table { font-size: .84rem; line-height: 1.4; }
+    .thermo-article .table-wrap th,
+    .thermo-article .table-wrap td {
+      white-space: nowrap;
+      padding: .35rem .65rem .35rem 0;
+    }
+    .thermo-article .table-wrap th:last-child,
+    .thermo-article .table-wrap td:last-child { padding-right: 0; }
+  </style>
 </head>
 
 <body>
@@ -25,21 +47,17 @@
     </div>
   </header>
 
-  <main id="main" class="article">
+  <main id="main" class="article thermo-article">
 
     <header class="article-head">
       <a class="back" href="../">Back to projects</a>
       <p class="meta">MAE 2210, Fall 2026</p>
-      <h1>Automotive Refrigeration System: R-134a to R-1234yf conversion</h1>
+      <h1>Automotive Refrigerant Conversion</h1>
       <p class="tags">Thermodynamics, Vapor-compression Refrigeration, Refrigerant Properties</p>
     </header>
 
-    <figure class="wide">
+    <figure>
       <a href="../../assets/images/refrigeration-cycle.jpg"><img src="../../assets/images/refrigeration-cycle.jpg" alt="Vapor-compression refrigeration cycle" loading="lazy"></a>
-      <figcaption>
-        Figure 1. Vapor-compression refrigeration cycle, adapted from
-        the project handout.
-      </figcaption>
     </figure>
 
     <h2>Project Overview</h2>
@@ -67,7 +85,7 @@
       <li>Negligible changes in kinetic and potential energy.</li>
     </ul>
 
-    <h2>Part A — Operating Pressures</h2>
+    <h2>Part A</h2>
 
     <p>
       I used the R-1234yf saturation tables to determine the
@@ -77,15 +95,11 @@
       original R-134a system.
     </p>
 
-    <figure class="wide">
+    <figure>
       <a href="../../assets/images/thermo-part-a.jpg"><img src="../../assets/images/thermo-part-a.jpg" alt="Pressure calculations" loading="lazy"></a>
-      <figcaption>
-        Figure 2. Determination of operating pressures and
-        compressor pressure ratio.
-      </figcaption>
     </figure>
 
-    <h2>Part B — Thermodynamic State Properties</h2>
+    <h2>Part B</h2>
 
     <p>
       I determined the thermodynamic properties at each state
@@ -95,12 +109,8 @@
       expansion valve.
     </p>
 
-    <figure class="wide">
+    <figure>
       <a href="../../assets/images/thermo-part-b1.jpg"><img src="../../assets/images/thermo-part-b1.jpg" alt="State property calculations" loading="lazy"></a>
-      <figcaption>
-        Figure 3. Determination of refrigerant state properties
-        and expansion valve outlet quality.
-      </figcaption>
     </figure>
 
     <p>
@@ -114,16 +124,12 @@
       superheated vapor.
     </p>
 
-    <figure class="wide">
+    <figure>
       <a href="../../assets/images/thermo-part-b2.jpg"><img src="../../assets/images/thermo-part-b2.jpg" alt="Compressor outlet calculations" loading="lazy"></a>
-      <figcaption>
-        Figure 4. Ideal and actual compressor outlet calculations.
-      </figcaption>
     </figure>
 
-    <h3>R-1234yf State Properties</h3>
-
     <div class="table-wrap wide">
+      <h3>R-1234yf State Properties</h3>
       <table>
         <thead>
           <tr>
@@ -192,7 +198,7 @@
       </table>
     </div>
 
-    <h2>Part C — Cycle Performance</h2>
+    <h2>Part C</h2>
 
     <p>
       Using the properties I obtained in Part B, I applied
@@ -209,14 +215,11 @@
       in a COP of 3.286.
     </p>
 
-    <figure class="wide">
+    <figure>
       <a href="../../assets/images/thermo-part-c.jpg"><img src="../../assets/images/thermo-part-c.jpg" alt="Cycle performance calculations" loading="lazy"></a>
-      <figcaption>
-        Figure 5. R-1234yf refrigeration cycle performance calculations.
-      </figcaption>
     </figure>
 
-    <h2>Part D — Refrigerant Comparison</h2>
+    <h2>Part D</h2>
 
     <p>
       I compared my results with the given R-134a system
@@ -224,17 +227,12 @@
       affect system performance and component sizing.
     </p>
 
-    <figure class="wide">
+    <figure>
       <a href="../../assets/images/thermo-part-d.jpg"><img src="../../assets/images/thermo-part-d.jpg" alt="Refrigerant comparison calculations" loading="lazy"></a>
-      <figcaption>
-        Figure 6. Percentage changes in system performance
-        and required compressor displacement.
-      </figcaption>
     </figure>
 
-    <h3>Performance Comparison</h3>
-
-    <div class="table-wrap wide">
+    <div class="table-wrap">
+      <h3>Performance Comparison</h3>
       <table>
         <thead>
           <tr>
@@ -309,18 +307,13 @@
       </table>
     </div>
 
-    <h2>Engineering Discussion</h2>
-
-    <h3>Compressor Requirements</h3>
+    <h2>Discussion</h2>
 
     <p>
       I found that each kilogram of R-1234yf
       removes approximately 25.18% less heat than R-134a.
       Therefore, to provide the same amount of cooling, 33.65%
       more refrigerant must flow through the system per second.
-    </p>
-
-    <p>
       I also considered how this increase would affect
       compressor sizing. The compressor inlet volumetric
       flow rate increased from 10.19 to 11.68 m³/h.
@@ -328,11 +321,6 @@
       efficiency, I calculated that the compressor
       displacement would need to increase by approximately
       14.62%.
-    </p>
-
-    <h3>Expansion Valve and Condenser Requirements</h3>
-
-    <p>
       I considered whether other components would also
       need to be modified. The expansion valve may need
       to be resized to accommodate the increased mass
@@ -349,9 +337,6 @@
       in compressor displacement, assuming constant rotational
       speed and volumetric efficiency, and a 10.50% increase
       in compressor power.
-    </p>
-
-    <p>
       The expansion valve may also need to be adjusted to
       accommodate the higher refrigerant mass flow rate,
       and the condenser would need to reject 2.27% more heat.
@@ -364,7 +349,6 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 Letícia Nhaúle</span>
-      <a href="https://github.com/leticianhaule">GitHub</a>
     </div>
   </footer>
 
