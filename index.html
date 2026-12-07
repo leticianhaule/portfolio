@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,12 +8,9 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -33,9 +29,10 @@
       <div>
         <h1>Letícia Nhaúle</h1>
         <!-- EDIT: replace this summary with your own, such as your major, your year, and what you like to work on. -->
-        <p class="summary">Undergraduate student at Cornell University.</p>
+        <p class="summary">I’m an engineering student at Cornell University. This is where I collect my coursework and design projects, starting with a truss pedestrian bridge.</p>
         <div class="hero-links">
           <a class="button" href="projects/">View projects</a>
+          <a href="https://github.com/leticianhaule">GitHub</a>
         </div>
       </div>
       <img class="portrait" src="assets/images/profile-pic.jpg" alt="Portrait of Letícia Nhaúle">
@@ -44,16 +41,26 @@
     <section class="wrap work" aria-labelledby="work-title">
       <h2 id="work-title">Selected work</h2>
       <article class="work-item">
+        <a href="projects/ithaca-bridge-truss/" tabindex="-1" aria-hidden="true">
+          <img src="assets/images/bridge-cover.jpg" alt="">
+        </a>
         <div>
-          <a href="projects/ithaca-bridge-truss/" tabindex="-1" aria-hidden="true">
-            <img src="assets/images/bridge-cover.jpg" alt="">
-          </a>
-        </div>
-        <div>
-          <h3><a href="projects/ithaca-bridge-truss/"> Pedestrian Bridge Truss Design</a></h3>
-          <p>Analysis and design of material-efficient pedestrian truss bridge</p>
-          <p class="tags">Structural Analysis, Deflection, Buckling</p>
+          <h3><a href="projects/ithaca-bridge-truss/">Ithaca Pedestrian Bridge Truss Design</a></h3>
+          <p>Design comparison and recommendation for a 12m weight-efficient truss pedestrian bridge (ENGRD 2020).</p>
+          <p class="tags">Structural analysis, deflection, buckling</p>
           <a class="more" href="projects/ithaca-bridge-truss/">Read the project</a>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <a href="projects/refrigerant-conversion/" tabindex="-1" aria-hidden="true">
+          <img src="assets/images/refrigeration-cycle.svg" alt="">
+        </a>
+        <div>
+          <h3><a href="projects/refrigerant-conversion/">Automotive Refrigeration System: R-134a to R-1234yf Conversion</a></h3>
+          <p>Thermodynamic analysis of a vapor-compression cycle redesigned for R-1234yf at the same 6.50kW cooling capacity (MAE 2210).</p>
+          <p class="tags">Thermodynamics, vapor-compression refrigeration, refrigerant properties</p>
+          <a class="more" href="projects/refrigerant-conversion/">Read the project</a>
         </div>
       </article>
     </section>
@@ -66,5 +73,4 @@
     </div>
   </footer>
 </body>
-
 </html>
