@@ -367,3 +367,9 @@ th { font-weight: 600; white-space: nowrap; border-bottom-color: var(--ink); }
   width: 100%;
   height: auto;
 }
+/* Thermodynamics project thumbnail */
+.work-item img[src*="refrigeration-cycle"] {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  background: transparent;
+}

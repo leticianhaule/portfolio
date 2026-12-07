@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refrigerant Conversion | Letícia Nhaúle</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../../">Letícia Nhaúle</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../" aria-current="page">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="article">
+
+    <header class="article-head">
+      <a class="back" href="../">Back to projects</a>
+      <p class="meta">MAE 2210, Fall 2026</p>
+      <h1>Automotive Refrigeration System: R-134a to R-1234yf conversion</h1>
+      <p class="tags">Thermodynamics, Vapor-compression Refrigeration, Refrigerant Properties</p>
+    </header>
+
+    <figure class="wide">
+      <a href="../../assets/images/refrigeration-cycle.jpg"><img src="../../assets/images/refrigeration-cycle.jpg" alt="Vapor-compression refrigeration cycle" loading="lazy"></a>
+      <figcaption>
+        Figure 1. Vapor-compression refrigeration cycle, adapted from
+        the project handout.
+      </figcaption>
+    </figure>
+
+    <h2>Project Overview</h2>
+    <p>
+      In this project, I investigated how replacing R-134a with
+      R-1234yf would affect an automotive refrigeration system
+      while maintaining the same cooling capacity of 6.50 kW.
+      I used refrigerant property tables and steady-flow energy
+      balances to determine how the operating pressures,
+      compressor requirements and overall performance of the
+      system would change.
+    </p>
+
+    <h3>Design Requirements and Assumptions</h3>
+
+    <ul>
+      <li>Cooling capacity: 6.50 kW.</li>
+      <li>Evaporator temperature: 5°C.</li>
+      <li>Condenser temperature: 50°C.</li>
+      <li>Compressor isentropic efficiency: 75%.</li>
+      <li>Steady-state operation with negligible pressure losses.</li>
+      <li>Saturated vapor entering the compressor.</li>
+      <li>Saturated liquid leaving the condenser.</li>
+      <li>Isenthalpic expansion through the expansion valve.</li>
+      <li>Negligible changes in kinetic and potential energy.</li>
+    </ul>
+
+    <h2>Part A — Operating Pressures</h2>
+
+    <p>
+      I used the R-1234yf saturation tables to determine the
+      evaporator and condenser pressures at 5°C and 50°C,
+      respectively. I then calculated a pressure ratio of 3.49,
+      which is approximately 4.12% lower than that of the
+      original R-134a system.
+    </p>
+
+    <figure class="wide">
+      <a href="../../assets/images/thermo-part-a.jpg"><img src="../../assets/images/thermo-part-a.jpg" alt="Pressure calculations" loading="lazy"></a>
+      <figcaption>
+        Figure 2. Determination of operating pressures and
+        compressor pressure ratio.
+      </figcaption>
+    </figure>
+
+    <h2>Part B — Thermodynamic State Properties</h2>
+
+    <p>
+      I determined the thermodynamic properties at each state
+      of the refrigeration cycle. I assumed saturated vapor
+      at the compressor inlet, saturated liquid at the
+      condenser outlet and constant enthalpy across the
+      expansion valve.
+    </p>
+
+    <figure class="wide">
+      <a href="../../assets/images/thermo-part-b1.jpg"><img src="../../assets/images/thermo-part-b1.jpg" alt="State property calculations" loading="lazy"></a>
+      <figcaption>
+        Figure 3. Determination of refrigerant state properties
+        and expansion valve outlet quality.
+      </figcaption>
+    </figure>
+
+    <p>
+      To determine the actual compressor outlet enthalpy,
+      I first considered an ideal isentropic compression
+      process. I found that the ideal outlet state fell
+      within the saturation dome and calculated its vapor
+      quality. I then used the given compressor efficiency
+      of 75% to determine the actual outlet enthalpy and
+      found that the refrigerant exited the compressor as
+      superheated vapor.
+    </p>
+
+    <figure class="wide">
+      <a href="../../assets/images/thermo-part-b2.jpg"><img src="../../assets/images/thermo-part-b2.jpg" alt="Compressor outlet calculations" loading="lazy"></a>
+      <figcaption>
+        Figure 4. Ideal and actual compressor outlet calculations.
+      </figcaption>
+    </figure>
+
+    <h3>R-1234yf State Properties</h3>
+
+    <div class="table-wrap wide">
+      <table>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Pressure (bar abs.)</th>
+            <th>Temperature (°C)</th>
+            <th>Phase</th>
+            <th>Enthalpy (kJ/kg)</th>
+            <th>Entropy (kJ/kg·K)</th>
+            <th>Specific Volume (m³/kg)</th>
+            <th>Quality</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>3.731</td>
+            <td>5</td>
+            <td>Saturated vapor</td>
+            <td>366.52</td>
+            <td>1.5987</td>
+            <td>0.048235</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>2s</td>
+            <td>13.023</td>
+            <td>50</td>
+            <td>Liquid-vapor mixture</td>
+            <td>388.59</td>
+            <td>1.5987</td>
+            <td>—</td>
+            <td>0.9722</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>13.023</td>
+            <td>—</td>
+            <td>Superheated vapor</td>
+            <td>395.94</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>13.023</td>
+            <td>50</td>
+            <td>Saturated liquid</td>
+            <td>269.85</td>
+            <td>—</td>
+            <td>—</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>3.731</td>
+            <td>5</td>
+            <td>Liquid-vapor mixture</td>
+            <td>269.85</td>
+            <td>—</td>
+            <td>—</td>
+            <td>0.3959</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Part C — Cycle Performance</h2>
+
+    <p>
+      Using the properties I obtained in Part B, I applied
+      steady-flow energy balances to calculate the
+      refrigeration effect, mass flow rate, compressor power,
+      coefficient of performance, condenser heat rejection
+      and compressor inlet volumetric flow rate.
+    </p>
+
+    <p>
+      I found that maintaining a cooling capacity of 6.50 kW
+      required a refrigerant mass flow rate of 0.06724 kg/s
+      and a compressor power input of 1.978 kW, resulting
+      in a COP of 3.286.
+    </p>
+
+    <figure class="wide">
+      <a href="../../assets/images/thermo-part-c.jpg"><img src="../../assets/images/thermo-part-c.jpg" alt="Cycle performance calculations" loading="lazy"></a>
+      <figcaption>
+        Figure 5. R-1234yf refrigeration cycle performance calculations.
+      </figcaption>
+    </figure>
+
+    <h2>Part D — Refrigerant Comparison</h2>
+
+    <p>
+      I compared my results with the given R-134a system
+      to determine how the refrigerant conversion would
+      affect system performance and component sizing.
+    </p>
+
+    <figure class="wide">
+      <a href="../../assets/images/thermo-part-d.jpg"><img src="../../assets/images/thermo-part-d.jpg" alt="Refrigerant comparison calculations" loading="lazy"></a>
+      <figcaption>
+        Figure 6. Percentage changes in system performance
+        and required compressor displacement.
+      </figcaption>
+    </figure>
+
+    <h3>Performance Comparison</h3>
+
+    <div class="table-wrap wide">
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>R-134a</th>
+            <th>R-1234yf</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Evaporator pressure (bar abs.)</td>
+            <td>3.626</td>
+            <td>3.731</td>
+            <td>+2.89%</td>
+          </tr>
+          <tr>
+            <td>Condenser pressure (bar abs.)</td>
+            <td>13.189</td>
+            <td>13.023</td>
+            <td>−1.26%</td>
+          </tr>
+          <tr>
+            <td>Pressure ratio</td>
+            <td>3.64</td>
+            <td>3.49</td>
+            <td>−4.12%</td>
+          </tr>
+          <tr>
+            <td>Refrigeration effect (kJ/kg)</td>
+            <td>129.20</td>
+            <td>96.67</td>
+            <td>−25.18%</td>
+          </tr>
+          <tr>
+            <td>Mass flow rate (kg/s)</td>
+            <td>0.05031</td>
+            <td>0.06724</td>
+            <td>+33.65%</td>
+          </tr>
+          <tr>
+            <td>Compressor discharge enthalpy (kJ/kg)</td>
+            <td>286.22</td>
+            <td>395.94</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Compressor power (kW)</td>
+            <td>1.79</td>
+            <td>1.978</td>
+            <td>+10.50%</td>
+          </tr>
+          <tr>
+            <td>Cooling COP</td>
+            <td>3.63</td>
+            <td>3.286</td>
+            <td>−9.48%</td>
+          </tr>
+          <tr>
+            <td>Condenser heat rejection (kW)</td>
+            <td>8.29</td>
+            <td>8.478</td>
+            <td>+2.27%</td>
+          </tr>
+          <tr>
+            <td>Compressor inlet volume flow (m³/h)</td>
+            <td>10.19</td>
+            <td>11.68</td>
+            <td>+14.62%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Engineering Discussion</h2>
+
+    <h3>Compressor Requirements</h3>
+
+    <p>
+      I found that each kilogram of R-1234yf
+      removes approximately 25.18% less heat than R-134a.
+      Therefore, to provide the same amount of cooling, 33.65%
+      more refrigerant must flow through the system per second.
+    </p>
+
+    <p>
+      I also considered how this increase would affect
+      compressor sizing. The compressor inlet volumetric
+      flow rate increased from 10.19 to 11.68 m³/h.
+      Assuming constant rotational speed and volumetric
+      efficiency, I calculated that the compressor
+      displacement would need to increase by approximately
+      14.62%.
+    </p>
+
+    <h3>Expansion Valve and Condenser Requirements</h3>
+
+    <p>
+      I considered whether other components would also
+      need to be modified. The expansion valve may need
+      to be resized to accommodate the increased mass
+      flow rate, and the condenser would need to reject
+      approximately 2.27% more heat.
+    </p>
+
+    <h2>Conclusion</h2>
+
+    <p>
+      Based on my calculations, I found that converting the
+      system from R-134a to R-1234yf while maintaining the
+      same cooling capacity would require a 14.62% increase
+      in compressor displacement, assuming constant rotational
+      speed and volumetric efficiency, and a 10.50% increase
+      in compressor power.
+    </p>
+
+    <p>
+      The expansion valve may also need to be adjusted to
+      accommodate the higher refrigerant mass flow rate,
+      and the condenser would need to reject 2.27% more heat.
+      The resulting system would have a COP of 3.286,
+      which is 9.48% lower than that of the original system.
+    </p>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Letícia Nhaúle</span>
+      <a href="https://github.com/leticianhaule">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+
+</html>
