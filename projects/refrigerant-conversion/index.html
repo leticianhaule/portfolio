@@ -27,9 +27,23 @@
     .thermo-article figure { margin: 1rem 0 1.5rem; }
     .thermo-article .article-head .lede { margin: 1rem 0 .5rem; }
     .thermo-article .article-head .tags { margin: 0; }
-    .thermo-article .project-cover { margin: 2.5rem 0 1.5rem; }
+    .thermo-article .project-cover {
+      grid-column: 1 / -1;
+      width: min(50rem, 100% - 2.5rem);
+      justify-self: center;
+      margin: 2.5rem 0 1.5rem;
+    }
     .thermo-article .project-cover img { width: 100%; height: auto; }
     .thermo-article li { margin-bottom: .15rem; }
+    .thermo-article .requirements-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem 1.75rem;
+    }
+    .thermo-article .requirements-grid ul { margin-bottom: 0; }
+    @media (max-width: 600px) {
+      .thermo-article .requirements-grid { grid-template-columns: 1fr; }
+    }
     .thermo-article .table-wrap { margin: .5rem 0 1rem; min-width: 0; }
     .thermo-article .table-wrap h3 { margin: 0 0 .5rem; }
     .thermo-article .table-wrap table { font-size: .84rem; line-height: 1.4; }
@@ -69,8 +83,6 @@
       <a class="back" href="../">Back to projects</a>
       <p class="meta">MAE 2210, Fall 2026</p>
       <h1>Automotive Refrigerant Conversion</h1>
-      <p class="lede">Analysis of the changes required to convert an automotive refrigeration system from R-134a to R-1234yf while maintaining the same cooling capacity.</p>
-      <p class="tags">Thermodynamics, Vapor-compression Refrigeration, Refrigerant Properties</p>
     </header>
 
     <figure class="project-cover">
@@ -90,17 +102,21 @@
 
     <h3>Design Requirements and Assumptions</h3>
 
+    <div class="requirements-grid">
     <ul>
       <li>Cooling capacity: 6.50 kW.</li>
       <li>Evaporator temperature: 5°C.</li>
       <li>Condenser temperature: 50°C.</li>
       <li>Compressor isentropic efficiency: 75%.</li>
+    </ul>
+    <ul>
       <li>Steady-state operation with negligible pressure losses.</li>
       <li>Saturated vapor entering the compressor.</li>
       <li>Saturated liquid leaving the condenser.</li>
       <li>Isenthalpic expansion through the expansion valve.</li>
       <li>Negligible changes in kinetic and potential energy.</li>
     </ul>
+    </div>
 
     <h2 class="part-heading">Part A</h2>
 
